@@ -1,0 +1,22 @@
+
+name: CampusConnect CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
+
+      - name: Check HTML files
+        run: |
+          echo "CampusConnect CI started"
+          find . -name "*.html"
+          echo "HTML files found successfully"
